@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x_opening_panorama">Opening panorama…</string>
+    <string name="x_open_image_failed">Could not open this image</string>
+    <string name="x_options">Options</string>
+    <string name="x_night_mode">Night mode</string>
+    <string name="x_night_mode_unsupported">Night mode (unsupported)</string>
+    <string name="x_flashlight">Flashlight</string>
+    <string name="x_on">ON</string>
+    <string name="x_off">OFF</string>
+    <string name="x_units_left">%1$d/%2$d units, %3$d%% left</string>
+    <string name="x_percent_left">%1$d%% left</string>
+    <string name="x_seams">Seams: %1$s</string>
+    <string name="x_seam_blend">blend</string>
+    <string name="x_seam_carve">carve</string>
+    <string name="x_seam_winner">winner</string>
+    <string name="x_back">Back</string>
+    <string name="x_gpano_title">Add GPano Metadata to 360 photo</string>
+    <string name="x_not_equirect">Not a 2:1 photo, this is not a 360 pano</string>
+    <string name="x_gpano_preview">360 Photo with GPano Metadata</string>
+    <string name="x_selected_pano">Selected 360 Panorama</string>
+    <string name="x_gpano_import_hint">Import a 360 photo to add GPano metadata</string>
+    <string name="x_import_photo">Import Photo</string>
+    <string name="x_open_viewer">Open in 360 Viewer</string>
+    <string name="x_saving">Saving…</string>
+    <string name="x_save">Save</string>
+    <string name="x_save_gpano">Save with GPano Metadata</string>
+    <string name="x_change_image">Change Image</string>
+    <string name="x_read_back_failed">Could not read the photo back</string>
+    <string name="x_gpano_failed">GPano inject failed: %1$s</string>
+    <string name="x_saved_gallery">Saved to gallery</string>
+    <string name="x_save_failed">Save failed: %1$s</string>
+    <string name="x_unknown_error">unknown error</string>
+    <string name="x_planet_title">Little Planet Editor</string>
+    <string name="x_planet_preview">Little Planet Preview</string>
+    <string name="x_planet_import_hint">Import a 2:1 equirectangular panorama to start</string>
+    <string name="x_tilt">Tilt</string>
+    <string name="x_zoom">Zoom</string>
+    <string name="x_pan">Pan</string>
+    <string name="x_spin">Spin</string>
+    <string name="x_import_panorama">Import Panorama</string>
+    <string name="x_rendering">Rendering…</string>
+    <string name="x_save_planet">Save Little Planet (2048px)</string>
+    <string name="x_saved_as">Saved as %1$s</string>
+    <string name="x_panorama_tools">Panorama tools</string>
+    <string name="x_convert_planet">Convert Panorama to Little Planet</string>
+</resources>

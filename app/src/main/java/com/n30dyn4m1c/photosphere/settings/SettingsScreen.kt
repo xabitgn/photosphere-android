@@ -529,7 +529,7 @@ private fun PanoramaToolsRows(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Panorama tools",
+            text = stringResource(R.string.x_panorama_tools),
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -543,7 +543,7 @@ private fun PanoramaToolsRows(
                 .height(44.dp),
         ) {
             Text(
-                text = "Convert Panorama to Little Planet",
+                text = stringResource(R.string.x_convert_planet),
                 style = MaterialTheme.typography.labelLarge,
             )
         }
@@ -556,7 +556,7 @@ private fun PanoramaToolsRows(
                 .height(44.dp),
         ) {
             Text(
-                text = "Add GPano Metadata to 360 photo",
+                text = stringResource(R.string.x_gpano_title),
                 style = MaterialTheme.typography.labelLarge,
             )
         }

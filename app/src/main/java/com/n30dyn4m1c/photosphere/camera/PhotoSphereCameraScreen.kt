@@ -1880,7 +1880,7 @@ fun CaptureHud(
                             } else {
                                 Icon(
                                     imageVector = Icons.Filled.ExpandMore,
-                                    contentDescription = "Options",
+                                    contentDescription = stringResource(R.string.x_options),
                                     tint = GlassContentDim,
                                     modifier = Modifier.size(22.dp),
                                 )
@@ -1911,7 +1911,7 @@ fun CaptureHud(
                                     )
                                     Spacer(Modifier.width(12.dp))
                                     Text(
-                                        if (nightModeSupported) "Night mode" else "Night mode (unsupported)",
+                                        if (nightModeSupported) stringResource(R.string.x_night_mode) else stringResource(R.string.x_night_mode_unsupported),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = if (nightModeSupported) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                                     )
@@ -1933,10 +1933,10 @@ fun CaptureHud(
                                         tint = if (torchEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                     Spacer(Modifier.width(12.dp))
-                                    Text("Flashlight", style = MaterialTheme.typography.bodyMedium)
+                                    Text(stringResource(R.string.x_flashlight), style = MaterialTheme.typography.bodyMedium)
                                     Spacer(Modifier.width(12.dp))
                                     Text(
-                                        if (torchEnabled) "ON" else "OFF",
+                                        if (torchEnabled) stringResource(R.string.x_on) else stringResource(R.string.x_off),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = if (torchEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                         fontWeight = FontWeight.SemiBold,
@@ -2644,10 +2644,9 @@ fun StitchingDialog(
                     if (shownFraction != null) {
                         Text(
                             text = if (progress.total > 0) {
-                                "${progress.completed}/${progress.total} units, " +
-                                    "${progress.remainingPercent}% left"
+                                stringResource(R.string.x_units_left, progress.completed, progress.total, progress.remainingPercent)
                             } else {
-                                "${progress.remainingPercent}% left"
+                                stringResource(R.string.x_percent_left, progress.remainingPercent)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

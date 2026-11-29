@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x_opening_panorama">Obrint la panoràmica…</string>
+    <string name="x_open_image_failed">No s\'ha pogut obrir aquesta imatge</string>
+    <string name="x_options">Opcions</string>
+    <string name="x_night_mode">Mode nit</string>
+    <string name="x_night_mode_unsupported">Mode nit (no compatible)</string>
+    <string name="x_flashlight">Llanterna</string>
+    <string name="x_on">SÍ</string>
+    <string name="x_off">NO</string>
+    <string name="x_units_left">%1$d/%2$d passos, queda el %3$d%%</string>
+    <string name="x_percent_left">queda el %1$d%%</string>
+    <string name="x_seams">Unions: %1$s</string>
+    <string name="x_seam_blend">fusió</string>
+    <string name="x_seam_carve">retall</string>
+    <string name="x_seam_winner">domina una foto</string>
+    <string name="x_back">Enrere</string>
+    <string name="x_gpano_title">Afegeix metadades GPano a una foto 360</string>
+    <string name="x_not_equirect">La foto no és 2:1: no és una panoràmica 360</string>
+    <string name="x_gpano_preview">Foto 360 amb metadades GPano</string>
+    <string name="x_selected_pano">Panoràmica 360 seleccionada</string>
+    <string name="x_gpano_import_hint">Importa una foto 360 per afegir-hi metadades GPano</string>
+    <string name="x_import_photo">Importa una foto</string>
+    <string name="x_open_viewer">Obre al visor 360</string>
+    <string name="x_saving">Desant…</string>
+    <string name="x_save">Desa</string>
+    <string name="x_save_gpano">Desa amb metadades GPano</string>
+    <string name="x_change_image">Canvia la imatge</string>
+    <string name="x_read_back_failed">No s\'ha pogut tornar a llegir la foto</string>
+    <string name="x_gpano_failed">No s\'han pogut afegir les metadades GPano: %1$s</string>
+    <string name="x_saved_gallery">Desada a la galeria</string>
+    <string name="x_save_failed">No s\'ha pogut desar: %1$s</string>
+    <string name="x_unknown_error">error desconegut</string>
+    <string name="x_planet_title">Editor de planeta petit</string>
+    <string name="x_planet_preview">Previsualització del planeta petit</string>
+    <string name="x_planet_import_hint">Importa una panoràmica equirectangular 2:1 per començar</string>
+    <string name="x_tilt">Inclinació</string>
+    <string name="x_zoom">Zoom</string>
+    <string name="x_pan">Gir horitzontal</string>
+    <string name="x_spin">Rotació</string>
+    <string name="x_import_panorama">Importa una panoràmica</string>
+    <string name="x_rendering">Generant…</string>
+    <string name="x_save_planet">Desa el planeta petit (2048 px)</string>
+    <string name="x_saved_as">Desat com a %1$s</string>
+    <string name="x_panorama_tools">Eines per a panoràmiques</string>
+    <string name="x_convert_planet">Converteix la panoràmica en planeta petit</string>
+</resources>

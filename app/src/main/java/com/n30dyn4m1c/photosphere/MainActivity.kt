@@ -265,7 +265,7 @@ private fun PhotoSphereApp(modifier: Modifier = Modifier) {
         }
         Logging.i("External panorama: decoded ${bmp?.width}x${bmp?.height}")
         externalBitmap = bmp
-        if (bmp == null) externalError = "Could not open this image"
+        if (bmp == null) externalError = activityContext?.getString(R.string.x_open_image_failed)
     }
 
     val context = LocalContext.current
@@ -369,7 +369,7 @@ private fun PhotoSphereApp(modifier: Modifier = Modifier) {
                         PanoramaSphereView(bitmap = externalBitmap, modifier = Modifier.fillMaxSize())
                     } else {
                         Text(
-                            text = externalError ?: "Opening panorama…",
+                            text = externalError ?: stringResource(R.string.x_opening_panorama),
                             color = androidx.compose.ui.graphics.Color.White,
                             modifier = Modifier.align(Alignment.Center),
                         )

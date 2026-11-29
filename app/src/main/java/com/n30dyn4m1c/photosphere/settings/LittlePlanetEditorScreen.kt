@@ -1,5 +1,7 @@
 package com.n30dyn4m1c.photosphere.settings
 
+import com.n30dyn4m1c.photosphere.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.Bitmap as AndroidBitmap
 import android.net.Uri
@@ -136,10 +138,10 @@ fun LittlePlanetEditorScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.x_back), tint = Color.White)
                 }
                 Text(
-                    text = "Little Planet Editor",
+                    text = stringResource(R.string.x_planet_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = Color.White,
                 )
@@ -150,7 +152,7 @@ fun LittlePlanetEditorScreen(
             // Persistent warning when the upload is not a 2:1 360 photo
             if (notEquirect.value) {
                 Text(
-                    text = "Not a 2:1 photo, this is not a 360 pano",
+                    text = stringResource(R.string.x_not_equirect),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier
@@ -176,7 +178,7 @@ fun LittlePlanetEditorScreen(
                     preview != null -> {
                         Image(
                             bitmap = preview.asImageBitmap(),
-                            contentDescription = "Little Planet Preview",
+                            contentDescription = stringResource(R.string.x_planet_preview),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -187,14 +189,14 @@ fun LittlePlanetEditorScreen(
                     source != null -> {
                         Image(
                             bitmap = source.asImageBitmap(),
-                            contentDescription = "Selected 360 Panorama",
+                            contentDescription = stringResource(R.string.x_selected_pano),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
                     else -> {
                         Text(
-                            text = "Import a 2:1 equirectangular panorama to start",
+                            text = stringResource(R.string.x_planet_import_hint),
                             color = Color.White.copy(alpha = 0.7f),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
@@ -211,10 +213,10 @@ fun LittlePlanetEditorScreen(
                         .padding(horizontal = 24.dp, vertical = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    SliderRow(label = "Tilt", value = tilt, range = -90f..90f, step = 1f, suffix = "°") { tilt = it }
-                    SliderRow(label = "Zoom", value = zoom, range = 60f..359f, step = 1f, suffix = "°") { zoom = it }
-                    SliderRow(label = "Pan", value = pan, range = -180f..180f, step = 1f, suffix = "°") { pan = it }
-                    SliderRow(label = "Spin", value = spin, range = -180f..180f, step = 1f, suffix = "°") { spin = it }
+                    SliderRow(label = stringResource(R.string.x_tilt), value = tilt, range = -90f..90f, step = 1f, suffix = "°") { tilt = it }
+                    SliderRow(label = stringResource(R.string.x_zoom), value = zoom, range = 60f..359f, step = 1f, suffix = "°") { zoom = it }
+                    SliderRow(label = stringResource(R.string.x_pan), value = pan, range = -180f..180f, step = 1f, suffix = "°") { pan = it }
+                    SliderRow(label = stringResource(R.string.x_spin), value = spin, range = -180f..180f, step = 1f, suffix = "°") { spin = it }
                 }
             }
 
@@ -232,7 +234,7 @@ fun LittlePlanetEditorScreen(
                 ) {
                     Icon(Icons.Filled.PhotoLibrary, contentDescription = null)
                     Spacer(modifier = Modifier.padding(start = 8.dp))
-                    Text("Import Panorama")
+                    Text(stringResource(R.string.x_import_panorama))
                 }
             }
 
@@ -265,11 +267,11 @@ fun LittlePlanetEditorScreen(
                             modifier = Modifier.size(24.dp),
                         )
                         Spacer(modifier = Modifier.padding(start = 12.dp))
-                        Text("Rendering…", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.x_rendering), style = MaterialTheme.typography.titleMedium)
                     } else {
-                        Icon(Icons.Default.Download, contentDescription = "Save")
+                        Icon(Icons.Default.Download, contentDescription = stringResource(R.string.x_save))
                         Spacer(modifier = Modifier.padding(start = 8.dp))
-                        Text("Save Little Planet (2048px)", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.x_save_planet), style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }
@@ -290,7 +292,7 @@ fun LittlePlanetEditorScreen(
                         .padding(bottom = 24.dp)
                         .height(44.dp),
                 ) {
-                    Text("Change Image")
+                    Text(stringResource(R.string.x_change_image))
                 }
             }
         }
@@ -356,10 +358,10 @@ private suspend fun saveLittlePlanet(
         }
     }
     result.onSuccess { exported: ExportedPanorama ->
-        snackbarHostState.showSnackbar("Saved as ${exported.displayName}")
+        snackbarHostState.showSnackbar(context.getString(R.string.x_saved_as, exported.displayName))
     }.onFailure { error ->
         Logging.w("Little Planet save failed", error)
-        snackbarHostState.showSnackbar("Save failed: ${error.message ?: "unknown error"}")
+        snackbarHostState.showSnackbar(context.getString(R.string.x_save_failed, error.message ?: context.getString(R.string.x_unknown_error)))
     }
 }
 

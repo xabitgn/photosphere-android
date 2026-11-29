@@ -319,7 +319,7 @@ fun ImportPhotosScreen(
                     }
                     Text(
                         text = currentProgress.stageLabel() +
-                            " - ${currentProgress.remainingPercent}% left",
+                            " - " + stringResource(R.string.x_percent_left, currentProgress.remainingPercent),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center,
@@ -430,11 +430,11 @@ fun ImportPhotosScreen(
                         modifier = Modifier.padding(top = 8.dp),
                     ) {
                         Text(
-                            text = "Seams: ${when (seamMode) {
-                                SeamMode.Blend -> "blend"
-                                SeamMode.Carve -> "carve"
-                                SeamMode.WinnerTakeAll -> "winner"
-                            }}",
+                            text = stringResource(R.string.x_seams, when (seamMode) {
+                                SeamMode.Blend -> stringResource(R.string.x_seam_blend)
+                                SeamMode.Carve -> stringResource(R.string.x_seam_carve)
+                                SeamMode.WinnerTakeAll -> stringResource(R.string.x_seam_winner)
+                            }),
                         )
                     }
                     TextButton(

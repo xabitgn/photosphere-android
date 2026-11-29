@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_open">Abrir ajustes</string>
+    <string name="settings_material_you">Material You</string>
+    <string name="settings_lag_title">Tiempo entre fotogramas</string>
+    <string name="settings_lag_save">Guardar registro de retrasos</string>
+    <string name="settings_lag_saved">Registro de retrasos guardado</string>
+    <string name="save_report">Exportar registros</string>
+    <string name="report_saved">Registros exportados</string>
+    <string name="send_report">Compartir registros</string>
+    <string name="report_preparing">Preparando los registros…</string>
+    <string name="report_failed">No se han podido preparar los registros.</string>
+    <string name="send_report_note">Lo que ha registrado la app: actividad reciente, errores y cómo terminaron. No se envía nada si no lo envías tú.</string>
+    <string name="report_back">Atrás</string>
+</resources>

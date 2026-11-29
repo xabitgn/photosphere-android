@@ -1,5 +1,7 @@
 package com.n30dyn4m1c.photosphere.settings
 
+import com.n30dyn4m1c.photosphere.R
+import androidx.compose.ui.res.stringResource
 import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap as AndroidBitmap
@@ -138,10 +140,10 @@ fun GpanoMetadataEditorScreen(
                     processedBitmap.value = null
                     onBack()
                 }) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.x_back), tint = Color.White)
                 }
                 Text(
-                    text = "Add GPano Metadata to 360 photo",
+                    text = stringResource(R.string.x_gpano_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = Color.White,
                 )
@@ -152,7 +154,7 @@ fun GpanoMetadataEditorScreen(
             // Persistent warning when the upload is not a 2:1 360 photo
             if (notEquirect.value) {
                 Text(
-                    text = "Not a 2:1 photo, this is not a 360 pano",
+                    text = stringResource(R.string.x_not_equirect),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier
@@ -178,7 +180,7 @@ fun GpanoMetadataEditorScreen(
                     showViewer.value && processed != null -> {
                         Image(
                             bitmap = processed.asImageBitmap(),
-                            contentDescription = "360 Photo with GPano Metadata",
+                            contentDescription = stringResource(R.string.x_gpano_preview),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -189,14 +191,14 @@ fun GpanoMetadataEditorScreen(
                     source != null && !showViewer.value -> {
                         Image(
                             bitmap = source.asImageBitmap(),
-                            contentDescription = "Selected 360 Panorama",
+                            contentDescription = stringResource(R.string.x_selected_pano),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
                     sourceUri.value == null -> {
                         Text(
-                            text = "Import a 360 photo to add GPano metadata",
+                            text = stringResource(R.string.x_gpano_import_hint),
                             color = Color.White.copy(alpha = 0.7f),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyLarge,
@@ -222,7 +224,7 @@ fun GpanoMetadataEditorScreen(
                 ) {
                     Icon(Icons.Filled.PhotoLibrary, contentDescription = null)
                     Spacer(modifier = Modifier.padding(start = 8.dp))
-                    Text("Import Photo")
+                    Text(stringResource(R.string.x_import_photo))
                 }
             }
 
@@ -236,7 +238,7 @@ fun GpanoMetadataEditorScreen(
                         .padding(horizontal = 24.dp, vertical = 16.dp)
                         .height(56.dp),
                 ) {
-                    Text("Open in 360 Viewer", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.x_open_viewer), style = MaterialTheme.typography.titleMedium)
                 }
             }
 
@@ -275,11 +277,11 @@ fun GpanoMetadataEditorScreen(
                                 modifier = Modifier.size(24.dp),
                             )
                             Spacer(modifier = Modifier.padding(start = 12.dp))
-                            Text("Saving…", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.x_saving), style = MaterialTheme.typography.titleMedium)
                         } else {
-                            Icon(Icons.Default.Download, contentDescription = "Save")
+                            Icon(Icons.Default.Download, contentDescription = stringResource(R.string.x_save))
                             Spacer(modifier = Modifier.padding(start = 8.dp))
-                            Text("Save with GPano Metadata", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.x_save_gpano), style = MaterialTheme.typography.titleMedium)
                         }
                     }
                 }
@@ -301,7 +303,7 @@ fun GpanoMetadataEditorScreen(
                         .padding(bottom = 24.dp)
                         .height(44.dp),
                 ) {
-                    Text("Change Image")
+                    Text(stringResource(R.string.x_change_image))
                 }
             }
         }
@@ -388,11 +390,11 @@ private suspend fun injectGpanoMetadata(
         if (bmp != null) {
             processed.value = bmp
         } else {
-            snackbarHostState.showSnackbar("Could not read the photo back")
+            snackbarHostState.showSnackbar(context.getString(R.string.x_read_back_failed))
         }
     }.onFailure { error ->
         Logging.w("GPano inject failed", error)
-        snackbarHostState.showSnackbar("GPano inject failed: ${error.message}")
+        snackbarHostState.showSnackbar(context.getString(R.string.x_gpano_failed, error.message.toString()))
     }
 }
 
@@ -425,9 +427,9 @@ private suspend fun saveWithGpanoMetadata(
         }
     }
     result.onSuccess { uri ->
-        snackbarHostState.showSnackbar("Saved to gallery")
+        snackbarHostState.showSnackbar(context.getString(R.string.x_saved_gallery))
     }.onFailure { error ->
         Logging.w("GPano save failed", error)
-        snackbarHostState.showSnackbar("Save failed: ${error.message}")
+        snackbarHostState.showSnackbar(context.getString(R.string.x_save_failed, error.message.toString()))
     }
 }

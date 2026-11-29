@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Configuració</string>
+    <string name="settings_open">Obre la configuració</string>
+    <string name="settings_material_you">Material You</string>
+    <string name="settings_lag_title">Temps entre fotogrames</string>
+    <string name="settings_lag_save">Desa el registre de retards</string>
+    <string name="settings_lag_saved">Registre de retards desat</string>
+    <string name="save_report">Exporta els registres</string>
+    <string name="report_saved">Registres exportats</string>
+    <string name="send_report">Comparteix els registres</string>
+    <string name="report_preparing">Preparant els registres…</string>
+    <string name="report_failed">No s\'han pogut preparar els registres.</string>
+    <string name="send_report_note">El que ha registrat l\'app: activitat recent, errors i com han acabat. No s\'envia res si no ho envies tu.</string>
+    <string name="report_back">Enrere</string>
+</resources>
